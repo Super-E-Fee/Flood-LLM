@@ -1,0 +1,10 @@
+{
+  "flood_llm_train": {
+    "file_name": "/absolute/path/to/data/generated/train_samples.json",
+    "formatting": "alpaca"
+  },
+  "flood_llm_test": {
+    "file_name": "/absolute/path/to/data/generated/test_samples.json",
+    "formatting": "alpaca"
+  }
+}

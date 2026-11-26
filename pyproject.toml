@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "floodllm"
+version = "1.0.0"
+description = "Flood-LLM: property-level flood risk estimation with a multi-agent LLM framework (data format, dataset builder, training/evaluation scripts)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Jing Jiang" },
+  { name = "Yifei Wang" },
+  { name = "Manfredo Manfredini" },
+]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+baselines = ["scikit-learn>=1.3"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+floodllm-validate = "floodllm.cli:validate_main"
+floodllm-build = "floodllm.cli:build_main"
+floodllm-evaluate = "floodllm.cli:evaluate_main"
+
+[tool.setuptools]
+packages = ["floodllm"]
+
+[tool.setuptools.package-data]
+floodllm = ["templates/*.txt"]

@@ -1,0 +1,51 @@
+### Flood-LLM / LLaMA-Factory LoRA fine-tuning, Qwen3-1.7B-Instruct
+###
+### Usage (LLaMA-Factory installed):
+###   llamafactory-cli train configs/lora_qwen3_1_7b_instruct.yaml
+###
+### Target policy: the reasoning span is NOT trained. The assistant
+### turn is the answer only, `$[creek, river, storm, overland]$`.
+###
+### `template: qwen3_nothink` renders that explicit answer. To let Qwen3's native
+### reasoning run at inference (the behaviour of Box 1 in the paper), switch to
+### `template: qwen3` and `enable_thinking: true`; which tokens LLaMA-Factory then
+### supervises is not verified against the original setup.
+
+### model
+model_name_or_path: Qwen/Qwen3-1.7B
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 64                    # [paper] Eq. (35)
+lora_alpha: 128
+lora_dropout: 0.05
+lora_target: all
+
+### dataset
+dataset: flood_llm_train
+template: qwen3_nothink
+cutoff_len: 4096                 # see the comment in the LLaMA-3.2 config
+overwrite_cache: true
+preprocessing_num_workers: 8
+
+### output
+output_dir: outputs/flood_llm_qwen3_1_7b
+logging_steps: 10
+save_steps: 500
+save_total_limit: 2
+plot_loss: true
+overwrite_output_dir: true
+report_to: none
+
+### train
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 5.0e-5            # LLaMA-Factory default; the paper does not report lr
+num_train_epochs: 3.0            # LLaMA-Factory default; not reported either
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+ddp_timeout: 180000000

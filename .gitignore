@@ -1,0 +1,35 @@
+# Local scratch space (papers, raw dumps, recovered sources). Never commit.
+.temp/
+**/.temp/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data: the processed Brisbane datasets are NOT redistributable.
+data/processed/
+data/raw/
+data/generated/
+*.jsonl.gz
+*.parquet
+
+# Generated artefacts from build / train / predict
+outputs/
+saves/
+wandb/
+runs/
+examples/demo/_generated/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

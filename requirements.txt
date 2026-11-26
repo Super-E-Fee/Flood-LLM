@@ -1,0 +1,25 @@
+# ---------------------------------------------------------------------------
+# Core: required by floodllm (validation, context building, evaluation).
+# Pure Python + numpy only, so the whole repo is testable on a CPU-only laptop.
+# ---------------------------------------------------------------------------
+numpy>=1.24
+
+# ---------------------------------------------------------------------------
+# Optional: neural baselines (SVM / RandomForest / MLP). Not needed for the
+# LLM pipeline itself.
+#   pip install -r requirements-baselines.txt
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Training is done with LLaMA-Factory, which brings its own stack
+# (torch, transformers, datasets, peft, accelerate, ...):
+#   pip install llamafactory
+# See README.md "Reproducing" for the exact commands.
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# NOT required, and intentionally not used by this package: geopandas/shapely.
+# The geospatial pre-processing (parcel/waterway/pipe spatial joins, coastline
+# distance) happened upstream and its output is the data format documented in
+# docs/DATA_FORMAT.md. This repo starts from that format.
+# ---------------------------------------------------------------------------

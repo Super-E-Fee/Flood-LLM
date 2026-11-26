@@ -1,0 +1,49 @@
+### Flood-LLM / LLaMA-Factory LoRA fine-tuning, LLaMA-3.2-1B-Instruct
+###
+### Usage (LLaMA-Factory installed):
+###   llamafactory-cli train configs/lora_llama3_2_1b_instruct.yaml
+###
+### Marked [paper] when the value is published (Section 3.1). Everything else is a
+### LLaMA-Factory default or convention, because the paper states that the
+### remaining settings follow the respective model reports.
+
+### model
+model_name_or_path: meta-llama/Llama-3.2-1B-Instruct
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 64                    # [paper] Eq. (35)
+lora_alpha: 128                  # convention: 2 * rank
+lora_dropout: 0.05               # LLaMA-Factory default
+lora_target: all
+
+### dataset
+dataset: flood_llm_train         # key in data/dataset_info.json
+template: llama3
+cutoff_len: 4096                 # LLaMA-Factory's example default is 2048, but a
+                                 # prompt with k=8 neighbours is longer; check
+                                 # build_stats.json for truncation
+overwrite_cache: true
+preprocessing_num_workers: 8
+
+### output
+output_dir: outputs/flood_llm_llama3_2_1b
+logging_steps: 10
+save_steps: 500
+save_total_limit: 2
+plot_loss: true
+overwrite_output_dir: true
+report_to: none
+
+### train
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 5.0e-5            # LLaMA-Factory default; the paper does not report lr
+num_train_epochs: 3.0            # LLaMA-Factory default; not reported either
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+ddp_timeout: 180000000

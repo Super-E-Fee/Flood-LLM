@@ -1,0 +1,36 @@
+### Flood-LLM / LLaMA-Factory inference, LLaMA-3.2-1B-Instruct + LoRA
+###
+### Usage:
+###   llamafactory-cli train configs/predict_llama3_2_1b_instruct.yaml
+###
+### Writes generated_predictions.jsonl (fields: prompt, predict, label) to
+### output_dir. Score it with:
+###   python -m floodllm.evaluate --predictions outputs/predict_llama3_2_1b/generated_predictions.jsonl
+
+### model
+model_name_or_path: meta-llama/Llama-3.2-1B-Instruct
+adapter_name_or_path: outputs/flood_llm_llama3_2_1b
+trust_remote_code: true
+
+### method
+stage: sft
+finetuning_type: lora
+do_predict: true
+
+### dataset
+dataset: flood_llm_test
+template: llama3
+cutoff_len: 4096
+overwrite_cache: true
+preprocessing_num_workers: 8
+
+### generation
+max_new_tokens: 256
+do_sample: false                 # greedy: the paper reports single-run accuracies
+num_beams: 1
+per_device_eval_batch_size: 8
+
+### output
+output_dir: outputs/predict_llama3_2_1b
+overwrite_output_dir: true
+report_to: none
